@@ -27,7 +27,13 @@ function signedOut(): Result {
 }
 
 export async function signIn(password: string): Promise<Result> {
-  const result = await signInStaff(password);
+  let result: Result;
+  try {
+    result = await signInStaff(password);
+  } catch (e) {
+    console.error("Sign-in could not use the database:", e);
+    return fail("The app cannot reach its database. Check the Turso connection in Vercel, then redeploy.");
+  }
   if (result.ok) revalidatePath("/", "layout");
   return result;
 }

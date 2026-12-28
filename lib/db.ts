@@ -40,6 +40,10 @@ async function open(): Promise<Store> {
   return store;
 }
 
+/** False on Vercel until a Turso database is connected to the project. */
+export const hasDatabase = () =>
+  !process.env.VERCEL || Boolean(process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN);
+
 function connect(): Promise<Store> {
   const url = process.env.TURSO_DATABASE_URL;
   if (url) return hosted(url);
